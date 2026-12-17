@@ -37,13 +37,13 @@ public class EmployeeService {
     }
 
     // 分页查询
-    public PageResult<Employee> getEmployeesByPage(Integer pageNum, Integer pageSize){
+    public PageResult<Employee> getEmployeesByPage(Integer pageNum, Integer pageSize, String name){
         // 计算offset 公式：(当前页数 - 1) * 每页条数
         int offset = (pageNum - 1) * pageSize;
         //调用 Mapper，查出当前页的数据
-        List<Employee> list = employeeMapper.getEmployeesByPage(offset, pageSize);
+        List<Employee> list = employeeMapper.getEmployeesByPage(offset, pageSize, name);
         // 调用 Mapper，查出总共有多少条数据
-        int total = employeeMapper.getTotalCount();
+        int total = employeeMapper.getTotalCount(name);
         // 组装成PageResult对象，返回给 Controller
         PageResult<Employee> pageResult = new PageResult<>();
         pageResult.setPageNum(pageNum);

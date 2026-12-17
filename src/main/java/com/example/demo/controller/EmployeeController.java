@@ -65,9 +65,10 @@ public class EmployeeController {
     @GetMapping("/page")
     public Result<PageResult<Employee>> getPage(
             @RequestParam(defaultValue = "1") Integer pageNum,
-            @RequestParam(defaultValue = "2") Integer pageSize
+            @RequestParam(defaultValue = "2") Integer pageSize,
+            @RequestParam(required = false) String name
     ){
-        PageResult<Employee> pageResult = employeeService.getEmployeesByPage(pageNum, pageSize);
+        PageResult<Employee> pageResult = employeeService.getEmployeesByPage(pageNum, pageSize, name);
         return Result.success(pageResult); // 装箱，然后直接扔给前端
     }
 }

@@ -20,13 +20,13 @@ public class JwtInterceptor implements HandlerInterceptor {
             return false; // false 代表拦截，不放行
         }
 
-        // 3. 去掉 "Bearer " 前缀，拿到真正的 Token
+        // 去掉 "Bearer " 前缀，拿到真正的 Token
         token = token.substring(7);
 
         try {
-            // 4. 验证 Token（验证签名和是否过期）
+            // 验证 Token（验证签名和是否过期）
             String username = JwtUtil.parseToken(token);
-            // 5. 验证通过，把用户名存到 request 里，方便后面的 Controller 获取
+            // 验证通过，把用户名存到 request 里，方便后面的 Controller 获取
             request.setAttribute("currentUser", username);
             return true; // true 代表放行
         } catch (Exception e) {

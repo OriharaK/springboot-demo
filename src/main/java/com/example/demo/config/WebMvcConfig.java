@@ -14,6 +14,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 // 拦截所有请求
                 .addPathPatterns("/**")
                 // 但是放行以下请求（登录接口和注册接口，不然别人都没法登录了）
-                .excludePathPatterns("/user/login", "/user/register");
+                .excludePathPatterns("/user/login", "/user/register", "/branch");
     }
 }

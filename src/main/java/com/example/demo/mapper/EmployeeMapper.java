@@ -19,8 +19,8 @@ public interface EmployeeMapper {
     List<Employee> getByBranchId(@Param("branchId") Integer branchId);
 
     // 分页查询（数据库用LIMIT）
-    List<Employee> getEmployeesByPage(@Param("offset") Integer offset, @Param("pageSize") Integer pageSize);
+    List<Employee> getEmployeesByPage(@Param("offset") Integer offset, @Param("pageSize") Integer pageSize, @Param("name") String name);
 
     // 查总条数（前端靠这个算总页数）
-    int getTotalCount();
+    int getTotalCount(@Param("name") String name);
 }

@@ -4,11 +4,9 @@ import com.example.demo.common.JwtUtil;
 import com.example.demo.common.Result;
 import com.example.demo.model.User;
 import com.example.demo.service.UserService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -41,5 +39,13 @@ public class UserController {
         data.put("userInfo", loginUser);
 
         return Result.success(data);
+    }
+
+    // 查看现在的账号
+    @GetMapping("/me")
+    public Result<Object> me(HttpServletRequest request) {
+        // 从拦截器塞进去的 request 里拿出来
+        String currentUser = (String) request.getAttribute("currentUser");
+        return Result.success((Object) currentUser);
     }
 }

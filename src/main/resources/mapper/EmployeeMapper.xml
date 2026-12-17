@@ -30,10 +30,21 @@
     </select>
     <!-- 查分页数据，pageSize指每页显示几条，offset指偏移量也就是跳过多少条 -->
     <select id="getEmployeesByPage" resultType="com.example.demo.model.Employee">
-        SELECT * FROM employee LIMIT #{offset}, #{pageSize}
+        SELECT * FROM employee
+        <where>
+             <if test="name != null and name != ''">
+                 AND name LIKE CONCAT('%', #{name}, '%')
+             </if>
+        </where>
+        LIMIT #{offset}, #{pageSize}
     </select>
     <!-- 查总记录数 -->
     <select id="getTotalCount" resultType="java.lang.Integer">
         SELECT COUNT(*) FROM employee
+        <where>
+            <if test="name != null and name != ''">
+                AND name LIKE CONCAT('%', #{name}, '%')
+            </if>
+        </where>
     </select>
 </mapper>
