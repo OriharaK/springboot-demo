@@ -47,4 +47,8 @@
             </if>
         </where>
     </select>
+   <!-- 新增员工编号自增，这里拿到当前员工编号最大值 -->
+    <select id="getMaxEmpId" resultType="java.lang.Integer">
+        SELECT MAX(emp_id) FROM employee
+    </select>
 </mapper>

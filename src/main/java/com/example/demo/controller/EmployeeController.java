@@ -71,4 +71,9 @@ public class EmployeeController {
         PageResult<Employee> pageResult = employeeService.getEmployeesByPage(pageNum, pageSize, name);
         return Result.success(pageResult); // 装箱，然后直接扔给前端
     }
+
+    @GetMapping("/nextId")
+    public Result<Integer> nextId() {
+        return Result.success(employeeService.getNextEmpId());
+    }
 }

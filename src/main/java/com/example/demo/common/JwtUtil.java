@@ -10,7 +10,7 @@ public class JwtUtil {
     // 签名密钥
     private static final String SECRET = "my_secret_key_123456";
     // 过期时间，这里设置24小时
-    private static final long EXPIRATION = 24 * 60 * 60 * 1000;
+    private static final long EXPIRATION = 2 * 60 * 60 * 1000;
 
     // 生成 Token（发通行证）
     public static String generateToken(String username) {

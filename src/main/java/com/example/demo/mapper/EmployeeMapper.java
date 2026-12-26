@@ -23,4 +23,7 @@ public interface EmployeeMapper {
 
     // 查总条数（前端靠这个算总页数）
     int getTotalCount(@Param("name") String name);
+
+    // 新增员工编号自增1
+    Integer getMaxEmpId();
 }

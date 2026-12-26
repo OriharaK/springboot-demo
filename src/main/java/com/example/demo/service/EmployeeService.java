@@ -53,4 +53,9 @@ public class EmployeeService {
 
         return pageResult;
     }
+
+    public Integer getNextEmpId() {
+        Integer maxId = employeeMapper.getMaxEmpId();
+        return (maxId == null ? 0 : maxId) + 1;
+    }
 }
